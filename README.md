@@ -55,6 +55,14 @@ from a UK-based online retailer.
 - **Promising** → Onboarding campaigns, first purchase incentives
 - **Hibernating** → Aggressive re-engagement or remove from list
 
+## Streamlit Dashboard
+Interactive web dashboard with 5 pages:
+- Overview, EDA, Clusters, Segments, Live Predictor
+
+### Run locally
+pip install streamlit
+streamlit run app.py
+
 ## How to Run
 1. Download dataset from UCI link above and place in project folder
 2. Install dependencies:
