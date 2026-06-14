@@ -612,14 +612,32 @@ elif page == "📈  Clusters":
                          hover_data=['Recency','Frequency','Monetary'],
                          title='Customer segments — PCA 2D view',
                          opacity=0.7, template=CHART_TEMPLATE)
-    fig_pca.update_layout(height=500)
+    fig_pca.update_layout(
+    height=500,
+    margin=dict(l=20, r=200, t=60, b=20),
+    legend=dict(
+        font=dict(size=13),
+        bgcolor='rgba(255,255,255,0.9)',
+        bordercolor='#E0E7FF',
+        borderwidth=1
+    )
+)
     st.plotly_chart(fig_pca, use_container_width=True)
 
     st.markdown("<div class='sec-label'>3D RFM space</div>", unsafe_allow_html=True)
     fig_3d = px.scatter_3d(rfm, x='Recency', y='Frequency', z='Monetary',
                            color='Segment', color_discrete_map=SEG_COLORS,
                            title='Customers in RFM space', opacity=0.6)
-    fig_3d.update_layout(height=550)
+    fig_3d.update_layout(
+    height=550,
+    margin=dict(l=20, r=200, t=60, b=20),
+    legend=dict(
+        font=dict(size=13),
+        bgcolor='rgba(255,255,255,0.9)',
+        bordercolor='#E0E7FF',
+        borderwidth=1
+    )
+)
     st.plotly_chart(fig_3d, use_container_width=True)
 
 
@@ -655,14 +673,22 @@ elif page == "🎯  Segments":
             line_color=SEG_COLORS.get(seg,'#333')
         ))
     fig_r.update_layout(
-        polar=dict(radialaxis=dict(visible=True, range=[0,1])),
-        title='RFM radar chart — normalized', height=420,
-        template=CHART_TEMPLATE,
-        legend=dict(
-            font=dict(size=13), bgcolor='rgba(255,255,255,0.9)',
-            bordercolor='#E0E7FF', borderwidth=1
-        )
+    polar=dict(radialaxis=dict(visible=True, range=[0,1])),
+    title='RFM radar chart — normalized',
+    height=420,
+    template=CHART_TEMPLATE,
+    margin=dict(l=20, r=180, t=60, b=20),
+    legend=dict(
+        x=1.05,
+        y=0.5,
+        xanchor="left",
+        yanchor="middle",
+        font=dict(size=13),
+        bgcolor='rgba(255,255,255,0.9)',
+        bordercolor='#E0E7FF',
+        borderwidth=1
     )
+)
     with c1:
         st.plotly_chart(fig_r, use_container_width=True)
 
@@ -672,10 +698,20 @@ elif page == "🎯  Segments":
     fig_pie = px.pie(seg_counts, names='Segment', values='Count',
                      color='Segment', color_discrete_map=SEG_COLORS,
                      title='Customer distribution', template=CHART_TEMPLATE)
-    fig_pie.update_layout(height=420, legend=dict(
-        font=dict(size=13), bgcolor='rgba(255,255,255,0.9)',
-        bordercolor='#E0E7FF', borderwidth=1
-    ))
+    fig_pie.update_layout(
+    height=420,
+    margin=dict(l=20, r=250, t=60, b=20),  
+    legend=dict(
+        x=1.15,
+        y=0.5,
+        xanchor="left",
+        yanchor="middle",
+        font=dict(size=14),
+        bgcolor='rgba(255,255,255,0.9)',
+        bordercolor='#E0E7FF',
+        borderwidth=1
+    )
+)
     with c2:
         st.plotly_chart(fig_pie, use_container_width=True)
 
