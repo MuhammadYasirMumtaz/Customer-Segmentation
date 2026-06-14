@@ -19,7 +19,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* ── RICH INDIGO/VIOLET THEME matching the sidebar ── */
+    /* ── RICH INDIGO/VIOLET THEME ── */
     html, body,
     [data-testid="stAppViewContainer"],
     [data-testid="stApp"],
@@ -28,25 +28,17 @@ st.markdown("""
     [data-testid="stMain"] [data-testid="stVerticalBlock"] {
         background: linear-gradient(160deg, #A5B4FC 0%, #C4B5FD 50%, #D8B4FE 100%) !important;
     }
-    /* Make sure nothing inside the sidebar ever gets the page gradient */
     section[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
     section[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {
         background: transparent !important;
     }
-
-    /* Sidebar */
     section[data-testid="stSidebar"],
     section[data-testid="stSidebar"] > div {
         background: linear-gradient(180deg, #4F46E5 0%, #6366F1 55%, #8B5CF6 100%) !important;
         border-right: none !important;
     }
-    section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
-        gap: 0.4rem !important;
-    }
-    /* Default sidebar text = white */
-    section[data-testid="stSidebar"] {
-        color: #FFFFFF !important;
-    }
+    section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: 0.4rem !important; }
+    section[data-testid="stSidebar"] { color: #FFFFFF !important; }
     section[data-testid="stSidebar"] p,
     section[data-testid="stSidebar"] span,
     section[data-testid="stSidebar"] label,
@@ -60,38 +52,30 @@ st.markdown("""
     }
     section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,0.18) !important; margin: 1rem 0 !important; }
 
-    /* ── FILE UPLOADER: kill every white/dark box, blend into sidebar ── */
+    /* File uploader in sidebar */
     section[data-testid="stSidebar"] [data-testid="stFileUploader"],
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] > div,
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] > div > div,
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] section,
-    section[data-testid="stSidebar"] [data-testid="stFileUploader"] section > div,
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"],
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] > div,
-    section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] > button,
-    section[data-testid="stSidebar"] div[data-testid="stFileUploaderDropzoneInput"],
-    section[data-testid="stSidebar"] [class*="uploadedFile"],
-    section[data-testid="stSidebar"] [class*="fileUploader"],
-    section[data-testid="stSidebar"] [class*="stFileUploader"] {
+    section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] > button {
         background: transparent !important;
         background-color: transparent !important;
         border-color: transparent !important;
         box-shadow: none !important;
     }
-    /* Outer wrapper dashed border only */
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] {
         border: 1.5px dashed rgba(255,255,255,0.5) !important;
         border-radius: 14px !important;
         padding: 0.5rem !important;
     }
-    /* All text inside uploader = white */
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] *,
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] * {
         color: #FFFFFF !important;
         fill: #FFFFFF !important;
         background-color: transparent !important;
     }
-    /* Browse/Upload button = frosted glass pill */
     section[data-testid="stSidebar"] [data-testid="stFileUploader"] button,
     section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] button {
         background: rgba(255,255,255,0.18) !important;
@@ -99,9 +83,7 @@ st.markdown("""
         border-radius: 10px !important;
         color: #FFFFFF !important;
         font-weight: 700 !important;
-        box-shadow: none !important;
     }
-    /* Uploaded file chip */
     section[data-testid="stSidebar"] [data-testid="stFileUploaderFile"],
     section[data-testid="stSidebar"] ul[data-testid],
     section[data-testid="stSidebar"] li {
@@ -110,10 +92,8 @@ st.markdown("""
         border-radius: 10px !important;
     }
 
-    /* ── Navigation: turn radio options into rounded nav buttons ── */
-    section[data-testid="stSidebar"] [data-testid="stRadio"] > div {
-        gap: 4px !important;
-    }
+    /* Navigation radio buttons */
+    section[data-testid="stSidebar"] [data-testid="stRadio"] > div { gap: 4px !important; }
     section[data-testid="stSidebar"] [data-testid="stRadio"] label {
         display: flex !important;
         align-items: center !important;
@@ -135,7 +115,6 @@ st.markdown("""
         font-size: 14px !important;
         font-weight: 800 !important;
     }
-    /* Hide the default radio dot, the label icon/emoji is enough */
     section[data-testid="stSidebar"] [data-testid="stRadio"] label > div:first-child {
         display: none !important;
     }
@@ -144,23 +123,15 @@ st.markdown("""
     h1 { font-size: 26px !important; font-weight: 700 !important; color: #1E1B4B !important; }
     h2 { font-size: 18px !important; font-weight: 600 !important; color: #1E1B4B !important; }
 
-    /* ── Colorful page header banners ── */
+    /* Page header banners */
     .page-header {
         border-radius: 18px;
         padding: 1.8rem 2rem;
         margin-bottom: 1.4rem;
         box-shadow: 0 10px 30px rgba(99,102,241,0.25);
     }
-    .page-header h1 {
-        color: #FFFFFF !important;
-        margin: 0 !important;
-        font-size: 28px !important;
-    }
-    .page-header .sub {
-        color: rgba(255,255,255,0.9) !important;
-        font-size: 14px;
-        margin-top: 6px;
-    }
+    .page-header h1 { color: #FFFFFF !important; margin: 0 !important; font-size: 28px !important; }
+    .page-header .sub { color: rgba(255,255,255,0.9) !important; font-size: 14px; margin-top: 6px; }
     .grad-indigo { background: linear-gradient(135deg, #4F46E5 0%, #818CF8 60%, #C084FC 100%); }
     .grad-cyan   { background: linear-gradient(135deg, #0EA5E9 0%, #22D3EE 50%, #34D399 100%); }
     .grad-purple { background: linear-gradient(135deg, #8B5CF6 0%, #C084FC 50%, #EC4899 100%); }
@@ -183,7 +154,6 @@ st.markdown("""
     .kpi-card.accent-pink   { border-top-color: #EC4899; }
     .kpi-card.accent-cyan   { border-top-color: #06B6D4; }
     .kpi-card.accent-purple { border-top-color: #8B5CF6; }
-
     .kpi-label { font-size: 11px; font-weight: 700; color: #6366F1 !important; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
     .kpi-value { font-size: 30px; font-weight: 800; color: #1E1B4B !important; line-height: 1.1; }
     .kpi-sub   { font-size: 12px; color: #94A3B8 !important; margin-top: 4px; }
@@ -202,49 +172,23 @@ st.markdown("""
     .seg-detail { font-size: 12px; color: #64748B !important; margin: 3px 0; }
 
     /* Badges */
-    .badge {
-        display: inline-block; font-size: 11px; font-weight: 700;
-        padding: 4px 14px; border-radius: 20px; margin-top: 10px;
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 20px; margin-top: 10px; }
     .badge-blue   { background: #EFF6FF; color: #2563EB !important; }
     .badge-red    { background: #FEF2F2; color: #DC2626 !important; }
     .badge-green  { background: #F0FDF4; color: #16A34A !important; }
     .badge-amber  { background: #FFFBEB; color: #D97706 !important; }
 
     /* Section label */
-    .sec-label {
-        font-size: 11px; font-weight: 800; color: #6366F1 !important;
-        text-transform: uppercase; letter-spacing: 0.1em;
-        margin: 1.8rem 0 0.8rem;
-    }
+    .sec-label { font-size: 11px; font-weight: 800; color: #6366F1 !important; text-transform: uppercase; letter-spacing: 0.1em; margin: 1.8rem 0 0.8rem; }
 
     /* Model cards */
-    .model-card {
-        background: #FFFFFF;
-        border-radius: 16px;
-        padding: 1.3rem 1.5rem;
-        border: none;
-        box-shadow: 0 4px 15px rgba(99,102,241,0.1);
-    }
-    .model-best {
-        background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%) !important;
-        box-shadow: 0 8px 25px rgba(99,102,241,0.35) !important;
-    }
+    .model-card { background: #FFFFFF; border-radius: 16px; padding: 1.3rem 1.5rem; border: none; box-shadow: 0 4px 15px rgba(99,102,241,0.1); }
+    .model-best { background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%) !important; box-shadow: 0 8px 25px rgba(99,102,241,0.35) !important; }
     .model-best * { color: #FFFFFF !important; }
-    .model-second {
-        background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%) !important;
-        border: 1px solid #FED7AA !important;
-    }
+    .model-second { background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%) !important; border: 1px solid #FED7AA !important; }
 
     /* Insight cards */
-    .insight-card {
-        background: #FFFFFF;
-        border-radius: 16px;
-        padding: 1.2rem 1.4rem;
-        border: none;
-        border-left: 4px solid #6366F1;
-        box-shadow: 0 4px 15px rgba(99,102,241,0.1);
-    }
+    .insight-card { background: #FFFFFF; border-radius: 16px; padding: 1.2rem 1.4rem; border: none; border-left: 4px solid #6366F1; box-shadow: 0 4px 15px rgba(99,102,241,0.1); }
     .insight-card.accent-cyan   { border-left-color: #06B6D4; }
     .insight-card.accent-pink   { border-left-color: #EC4899; }
     .insight-card.accent-green  { border-left-color: #16A34A; }
@@ -253,19 +197,13 @@ st.markdown("""
     .insight-text  { font-size: 12px; color: #64748B !important; line-height: 1.5; }
 
     /* Recommendation cards */
-    .rec-card {
-        border-radius: 14px; padding: 1rem 1.3rem;
-        margin-bottom: 10px;
-    }
+    .rec-card { border-radius: 14px; padding: 1rem 1.3rem; margin-bottom: 10px; }
     .rec-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
     .rec-text  { font-size: 13px; }
     .rec-count { font-size: 12px; font-weight: 600; float: right; }
 
     /* Predict result */
-    .pred-box {
-        border-radius: 20px; padding: 2.5rem;
-        text-align: center; margin-top: 1.2rem;
-    }
+    .pred-box { border-radius: 20px; padding: 2.5rem; text-align: center; margin-top: 1.2rem; }
     .pred-icon { font-size: 52px; margin-bottom: 10px; }
     .pred-name { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
     .pred-text { font-size: 14px; line-height: 1.7; max-width: 500px; margin: 0 auto; }
@@ -274,56 +212,19 @@ st.markdown("""
     hr { border: none; border-top: 1px solid #E0E7FF !important; margin: 1.2rem 0; }
 
     /* Inputs */
-    input, textarea {
-        background-color: #FFFFFF !important;
-        color: #1E1B4B !important;
-        border: 1.5px solid #C7D2FE !important;
-        border-radius: 10px !important;
-    }
+    input, textarea { background-color: #FFFFFF !important; color: #1E1B4B !important; border: 1.5px solid #C7D2FE !important; border-radius: 10px !important; }
     input:focus { border-color: #6366F1 !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.15) !important; }
 
     /* Button */
     .stButton > button {
         background: linear-gradient(135deg, #4F46E5, #8B5CF6) !important;
-        color: white !important;
-        border-radius: 12px !important;
-        font-weight: 700 !important;
-        border: none !important;
-        padding: 0.65rem 1.5rem !important;
+        color: white !important; border-radius: 12px !important; font-weight: 700 !important;
+        border: none !important; padding: 0.65rem 1.5rem !important;
         box-shadow: 0 4px 15px rgba(99,102,241,0.35) !important;
     }
-    .stButton > button:hover {
-        background: linear-gradient(135deg, #4338CA, #7C3AED) !important;
-        box-shadow: 0 6px 20px rgba(99,102,241,0.45) !important;
-    }
+    .stButton > button:hover { background: linear-gradient(135deg, #4338CA, #7C3AED) !important; }
 
-    /* File uploader */
-    [data-testid="stFileUploader"] {
-        background: #FFFFFF !important;
-        border: 2px dashed #A5B4FC !important;
-        border-radius: 12px !important;
-    }
-
-    /* Dataframe */
-    [data-testid="stDataFrame"] thead tr th {
-        background: #EEF2FF !important;
-        color: #4F46E5 !important;
-        font-weight: 700 !important;
-    }
-
-    /* ── Kill Streamlit's dark top toolbar so it matches the light theme ── */
-    [data-testid="stHeader"],
-    [data-testid="stToolbar"],
-    [data-testid="stDecoration"] {
-        background: #A5B4FC !important;
-        background-image: none !important;
-    }
-    [data-testid="stHeader"] * ,
-    [data-testid="stToolbar"] * {
-        color: #4F46E5 !important;
-    }
-
-    /* ── Force every Plotly chart to render on a white card, never dark ── */
+    /* Plotly charts white background */
     [data-testid="stPlotlyChart"] {
         background: #FFFFFF !important;
         border-radius: 16px !important;
@@ -331,11 +232,22 @@ st.markdown("""
         box-shadow: 0 4px 15px rgba(99,102,241,0.1) !important;
     }
 
+    /* Toolbar */
+    [data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] {
+        background: #A5B4FC !important;
+    }
+
+    /* Dataframe header */
+    [data-testid="stDataFrame"] thead tr th { background: #EEF2FF !important; color: #4F46E5 !important; font-weight: 700 !important; }
+
     /* Hide branding */
     #MainMenu { visibility: hidden; }
     footer     { visibility: hidden; }
 </style>
 """, unsafe_allow_html=True)
+
+
+# ── Cache ──────────────────────────────────────────────────────────────────────
 
 
 # ── Helper: colorful page header ────────────────────────────────────────────────
@@ -346,7 +258,7 @@ def page_header(title, subtitle, gradient_class="grad-indigo"):
     </div>""", unsafe_allow_html=True)
 
 
-# ── Helper: render a Plotly chart using ITS OWN template, not Streamlit's dark theme ──
+# ── Helper: render Plotly chart with white background ──────────────────────────
 def chart(fig, **kwargs):
     fig.update_layout(
         paper_bgcolor="#FFFFFF",
@@ -355,8 +267,6 @@ def chart(fig, **kwargs):
     )
     st.plotly_chart(fig, use_container_width=True, theme=None, **kwargs)
 
-
-# ── Cache ──────────────────────────────────────────────────────────────────────
 @st.cache_data
 def load_and_process(file):
     df = pd.read_excel(file, engine='openpyxl')
@@ -399,17 +309,25 @@ def load_and_process(file):
     rfm['PCA1'] = coords[:,0]
     rfm['PCA2'] = coords[:,1]
 
-    # Robust segment naming
+    # Robust segment naming — assigns one segment at a time, no overwrites
     summary = rfm.groupby('Cluster')[['Recency','Frequency','Monetary']].mean()
-    sorted_by_recency   = summary['Recency'].sort_values()
-    sorted_by_frequency = summary['Frequency'].sort_values(ascending=False)
-    sorted_by_monetary  = summary['Monetary'].sort_values(ascending=False)
-
     labels = {}
-    labels[sorted_by_recency.index[0]]   = 'Champions'    # lowest recency = bought most recently
-    labels[sorted_by_recency.index[-1]]  = 'Hibernating'  # highest recency = longest inactive
-    labels[sorted_by_frequency.index[0]] = 'At-Risk'      # highest frequency = most orders
-    # remaining cluster = Promising
+
+    # Step 1: Hibernating = highest recency (longest inactive, lowest value)
+    hibernating_cluster = summary['Recency'].idxmax()
+    labels[hibernating_cluster] = 'Hibernating'
+
+    # Step 2: At-Risk = highest monetary among remaining (most valuable customers)
+    remaining = summary[~summary.index.isin(labels.keys())]
+    atrisk_cluster = remaining['Monetary'].idxmax()
+    labels[atrisk_cluster] = 'At-Risk'
+
+    # Step 3: Champions = lowest recency among remaining (most recent buyers)
+    remaining = summary[~summary.index.isin(labels.keys())]
+    champions_cluster = remaining['Recency'].idxmin()
+    labels[champions_cluster] = 'Champions'
+
+    # Step 4: Promising = whatever cluster is left
     for c in summary.index:
         if c not in labels:
             labels[c] = 'Promising'
@@ -443,35 +361,34 @@ with st.sidebar:
 
 # ── No file ────────────────────────────────────────────────────────────────────
 if uploaded is None:
-    page_header("Customer Segmentation", "Upload <b>Online Retail.xlsx</b> in the sidebar to begin.", "grad-indigo")
-
-    accents = ["accent-indigo", "accent-blue", "accent-green", "accent-orange"]
+    st.markdown("# Customer Segmentation")
+    st.markdown("Upload **Online Retail.xlsx** in the sidebar to begin.")
+    st.markdown("---")
     c1,c2,c3,c4 = st.columns(4)
-    for (col, label, val, sub), accent in zip([
+    for col, label, val, sub in [
         (c1,"Dataset size","541,909","raw transactions"),
         (c2,"After cleaning","397,884","valid rows"),
         (c3,"Unique customers","4,338","for clustering"),
         (c4,"Segments","4","discovered by K-Means")
-    ], accents):
+    ]:
         with col:
-            st.markdown(f"""<div class='kpi-card {accent}'>
+            st.markdown(f"""<div class='kpi-card'>
                 <div class='kpi-label'>{label}</div>
                 <div class='kpi-value'>{val}</div>
                 <div class='kpi-sub'>{sub}</div>
             </div>""", unsafe_allow_html=True)
 
     st.markdown("<div class='sec-label'>What this dashboard covers</div>", unsafe_allow_html=True)
-    insight_accents = ["accent-indigo", "accent-cyan", "accent-purple", "accent-orange", "accent-green"]
     c1,c2,c3,c4,c5 = st.columns(5)
-    for (col, icon, title, desc), accent in zip([
+    for col, icon, title, desc in [
         (c1,"🏠","Overview","KPIs, segment cards, model comparison"),
         (c2,"🔍","EDA","Revenue trends, distributions, country analysis"),
         (c3,"📈","Clusters","Elbow, silhouette, PCA 2D & 3D views"),
         (c4,"🎯","Segments","Radar chart, pie chart, business actions"),
         (c5,"⚡","Predictor","Enter RFM values → instant segment prediction"),
-    ], insight_accents):
+    ]:
         with col:
-            st.markdown(f"""<div class='insight-card {accent}'>
+            st.markdown(f"""<div class='insight-card'>
                 <div style='font-size:22px;margin-bottom:6px;'>{icon}</div>
                 <div class='insight-title'>{title}</div>
                 <div class='insight-text'>{desc}</div>
@@ -488,7 +405,7 @@ SEG_COLORS = {
     'Champions':   '#2563EB',
     'At-Risk':     '#DC2626',
     'Promising':   '#16A34A',
-    'Hibernating': '#8B5CF6'
+    'Hibernating': '#6B7280'
 }
 CHART_TEMPLATE = "plotly_white"
 
@@ -497,26 +414,23 @@ CHART_TEMPLATE = "plotly_white"
 # OVERVIEW
 # ══════════════════════════════════════════════════════════════════════════════
 if page == "🏠  Overview":
-    page_header(
-        "Customer Segmentation Dashboard",
-        "End-to-end clustering · UCI Online Retail · 4,338 customers",
-        "grad-indigo"
-    )
+    st.markdown("# Customer Segmentation Dashboard")
+    st.markdown("<span style='color:#6B7280;font-size:14px;'>End-to-end clustering · UCI Online Retail · 4,338 customers</span>", unsafe_allow_html=True)
+    st.markdown("---")
 
     # KPI row
     c1,c2,c3,c4,c5 = st.columns(5)
     total_rev = df['TotalPrice'].sum()
     avg_order = df.groupby('InvoiceNo')['TotalPrice'].sum().mean()
-    kpi_accents = ["accent-indigo", "accent-blue", "accent-green", "accent-orange", "accent-pink"]
-    for (col, label, val, sub), accent in zip([
+    for col, label, val, sub in [
         (c1,"Total rows",f"{df.shape[0]:,}","raw transactions"),
         (c2,"Unique customers",f"{rfm.shape[0]:,}","after cleaning"),
         (c3,"Total revenue",f"£{total_rev/1e6:.2f}M","all transactions"),
         (c4,"Avg order value",f"£{avg_order:.0f}","per invoice"),
         (c5,"K-Means silhouette",f"{km_sil:.3f}","higher = better"),
-    ], kpi_accents):
+    ]:
         with col:
-            st.markdown(f"""<div class='kpi-card {accent}'>
+            st.markdown(f"""<div class='kpi-card'>
                 <div class='kpi-label'>{label}</div>
                 <div class='kpi-value'>{val}</div>
                 <div class='kpi-sub'>{sub}</div>
@@ -535,7 +449,7 @@ if page == "🏠  Overview":
         'Champions':   ('#2563EB','🏆','badge-blue',  'Reward with perks'),
         'At-Risk':     ('#DC2626','⚠️','badge-red',   'Win-back campaign'),
         'Promising':   ('#16A34A','🌱','badge-green', 'Onboarding offers'),
-        'Hibernating': ('#8B5CF6','😴','badge-amber', 'Re-engage or remove'),
+        'Hibernating': ('#6B7280','😴','badge-gray',  'Re-engage or remove'),
     }
     cols = st.columns(4)
     for i, seg in enumerate(['Champions','At-Risk','Promising','Hibernating']):
@@ -562,15 +476,14 @@ if page == "🏠  Overview":
     top_rev_seg = segs.loc[segs['Monetary'].idxmax(),'Segment']
     best_freq = segs.loc[segs['Frequency'].idxmax(),'Segment']
     c1,c2,c3,c4 = st.columns(4)
-    insight_accents = ["accent-indigo", "accent-green", "accent-pink", "accent-orange"]
-    for (col, icon, title, text), accent in zip([
+    for col, icon, title, text in [
         (c1,"👥","Largest segment",f"{top_seg} has the most customers at {int(segs.loc[segs['Segment']==top_seg,'Count'].values[0]):,}"),
         (c2,"💰","Highest spenders",f"{top_rev_seg} customers spend the most on average"),
         (c3,"🔁","Most frequent buyers",f"{best_freq} customers order most frequently"),
         (c4,"📊","Best model","K-Means outperformed DBSCAN with silhouette 0.337 vs 0.05"),
-    ], insight_accents):
+    ]:
         with col:
-            st.markdown(f"""<div class='insight-card {accent}'>
+            st.markdown(f"""<div class='insight-card'>
                 <div style='font-size:20px;margin-bottom:6px;'>{icon}</div>
                 <div class='insight-title'>{title}</div>
                 <div class='insight-text'>{text}</div>
@@ -582,25 +495,25 @@ if page == "🏠  Overview":
     with c1:
         st.markdown(f"""<div class='model-card model-best'>
             <div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;'>
-                <span style='font-size:16px;font-weight:700;color:#FFFFFF;'>K-Means</span>
-                <span style='background:rgba(255,255,255,0.2);color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;'>✓ Best model</span>
+                <span style='font-size:16px;font-weight:800;color:#FFFFFF;'>⚡ K-Means</span>
+                <span style='background:rgba(255,255,255,0.25);color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;'>✓ Best model</span>
             </div>
             <div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>
-                <div><div style='font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Silhouette score</div><div style='font-size:26px;font-weight:800;color:#FFFFFF;'>{km_sil:.3f}</div></div>
-                <div><div style='font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Davies-Bouldin</div><div style='font-size:26px;font-weight:800;color:#FFFFFF;'>{km_dbi:.3f}</div></div>
+                <div><div style='font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Silhouette score</div><div style='font-size:28px;font-weight:800;color:#FFFFFF;'>{km_sil:.3f}</div></div>
+                <div><div style='font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Davies-Bouldin</div><div style='font-size:28px;font-weight:800;color:#FFFFFF;'>{km_dbi:.3f}</div></div>
             </div>
-            <div style='font-size:12px;color:rgba(255,255,255,0.6);margin-top:10px;'>Higher silhouette = better · Lower Davies-Bouldin = better</div>
+            <div style='font-size:12px;color:rgba(255,255,255,0.55);margin-top:10px;'>Higher silhouette = better · Lower Davies-Bouldin = better</div>
         </div>""", unsafe_allow_html=True)
     with c2:
-        st.markdown(f"""<div class='model-card model-second'>
+        st.markdown(f"""<div class='model-card'>
             <div style='margin-bottom:12px;'>
-                <span style='font-size:16px;font-weight:700;color:#9A3412;'>DBSCAN</span>
+                <span style='font-size:16px;font-weight:800;color:#F1F5F9;'>DBSCAN</span>
             </div>
             <div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>
-                <div><div style='font-size:11px;font-weight:700;color:#C2410C;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Silhouette score</div><div style='font-size:26px;font-weight:800;color:#C2410C;'>{db_sil:.3f}</div></div>
-                <div><div style='font-size:11px;font-weight:700;color:#C2410C;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;'>Davies-Bouldin</div><div style='font-size:26px;font-weight:800;color:#C2410C;'>{db_dbi:.3f}</div></div>
+                <div><div class='kpi-label'>Silhouette score</div><div style='font-size:28px;font-weight:800;color:#64748B;'>{db_sil:.3f}</div></div>
+                <div><div class='kpi-label'>Davies-Bouldin</div><div style='font-size:28px;font-weight:800;color:#64748B;'>{db_dbi:.3f}</div></div>
             </div>
-            <div style='font-size:12px;color:#C2410C;margin-top:10px;'>Found noise points (label -1) · Less suitable for this dataset</div>
+            <div style='font-size:12px;color:#64748B;margin-top:10px;'>Found noise points (label -1) · Less suitable for this dataset</div>
         </div>""", unsafe_allow_html=True)
 
 
@@ -608,21 +521,17 @@ if page == "🏠  Overview":
 # EDA
 # ══════════════════════════════════════════════════════════════════════════════
 elif page == "🔍  EDA":
-    page_header(
-        "Exploratory Data Analysis",
-        "Revenue trends, distributions & country analysis",
-        "grad-cyan"
-    )
+    st.markdown("# Exploratory Data Analysis")
+    st.markdown("---")
 
     country_rev = df.groupby('Country')['TotalPrice'].sum().sort_values(ascending=False).head(10).reset_index()
     fig1 = px.bar(country_rev, x='TotalPrice', y='Country', orientation='h',
                   title='Top 10 countries by revenue',
                   labels={'TotalPrice':'Revenue (£)','Country':''},
-                  color='TotalPrice',
-                  color_continuous_scale=['#A5F3FC','#06B6D4','#0E7490'],
+                  color_discrete_sequence=['#2563EB'],
                   template=CHART_TEMPLATE)
-    fig1.update_layout(yaxis={'categoryorder':'total ascending'}, height=360, coloraxis_showscale=False)
-    chart(fig1)
+    fig1.update_layout(yaxis={'categoryorder':'total ascending'}, height=360)
+    st.plotly_chart(fig1, use_container_width=True)
 
     c1,c2 = st.columns(2)
     df['Month'] = df['InvoiceDate'].dt.to_period('M').astype(str)
@@ -632,34 +541,33 @@ elif page == "🔍  EDA":
                    labels={'TotalPrice':'Revenue (£)','Month':''},
                    markers=True, color_discrete_sequence=['#16A34A'],
                    template=CHART_TEMPLATE)
-    fig2.update_traces(fill='tozeroy', fillcolor='rgba(22,163,74,0.1)')
     fig2.update_layout(height=320)
     with c1:
-        chart(fig2)
+        st.plotly_chart(fig2, use_container_width=True)
 
     spend = df.groupby('CustomerID')['TotalPrice'].sum().reset_index()
     spend = spend[spend['TotalPrice'] < 20000]
     fig3 = px.histogram(spend, x='TotalPrice', nbins=50,
                         title='Customer spend distribution (under £20k)',
                         labels={'TotalPrice':'Total spend (£)'},
-                        color_discrete_sequence=['#EC4899'],
+                        color_discrete_sequence=['#DC2626'],
                         template=CHART_TEMPLATE)
     fig3.update_layout(height=320)
     with c2:
-        chart(fig3)
+        st.plotly_chart(fig3, use_container_width=True)
 
     st.markdown("<div class='sec-label'>RFM distributions</div>", unsafe_allow_html=True)
     c1,c2,c3 = st.columns(3)
     for container, col, title, color in [
         (c1,'Recency',  'Recency distribution',   '#2563EB'),
         (c2,'Frequency','Frequency distribution', '#16A34A'),
-        (c3,'Monetary', 'Monetary distribution',  '#F59E0B')
+        (c3,'Monetary', 'Monetary distribution',  '#DC2626')
     ]:
         fig = px.histogram(rfm, x=col, nbins=40, title=title,
                            color_discrete_sequence=[color], template=CHART_TEMPLATE)
         fig.update_layout(height=280)
         with container:
-            chart(fig)
+            st.plotly_chart(fig, use_container_width=True)
 
     # Stats table
     st.markdown("<div class='sec-label'>RFM summary statistics</div>", unsafe_allow_html=True)
@@ -670,11 +578,8 @@ elif page == "🔍  EDA":
 # CLUSTERS
 # ══════════════════════════════════════════════════════════════════════════════
 elif page == "📈  Clusters":
-    page_header(
-        "Cluster Analysis",
-        "Elbow method, silhouette scores & PCA visualization",
-        "grad-purple"
-    )
+    st.markdown("# Cluster Analysis")
+    st.markdown("---")
 
     st.markdown("<div class='sec-label'>Finding optimal K</div>", unsafe_allow_html=True)
     inertia, sil = [], []
@@ -688,20 +593,18 @@ elif page == "📈  Clusters":
     fig_e = px.line(x=list(range(2,11)), y=inertia, markers=True,
                     title='Elbow method — inertia vs K',
                     labels={'x':'Number of clusters K','y':'Inertia'},
-                    color_discrete_sequence=['#8B5CF6'], template=CHART_TEMPLATE)
-    fig_e.update_traces(fill='tozeroy', fillcolor='rgba(139,92,246,0.1)')
+                    color_discrete_sequence=['#2563EB'], template=CHART_TEMPLATE)
     fig_e.update_layout(height=320)
     with c1:
-        chart(fig_e)
+        st.plotly_chart(fig_e, use_container_width=True)
 
     fig_s = px.line(x=list(range(2,11)), y=sil, markers=True,
                     title='Silhouette score per K',
                     labels={'x':'Number of clusters K','y':'Silhouette score'},
-                    color_discrete_sequence=['#EC4899'], template=CHART_TEMPLATE)
-    fig_s.update_traces(fill='tozeroy', fillcolor='rgba(236,72,153,0.1)')
+                    color_discrete_sequence=['#16A34A'], template=CHART_TEMPLATE)
     fig_s.update_layout(height=320)
     with c2:
-        chart(fig_s)
+        st.plotly_chart(fig_s, use_container_width=True)
 
     st.markdown("<div class='sec-label'>PCA cluster visualization</div>", unsafe_allow_html=True)
     fig_pca = px.scatter(rfm, x='PCA1', y='PCA2',
@@ -710,25 +613,22 @@ elif page == "📈  Clusters":
                          title='Customer segments — PCA 2D view',
                          opacity=0.7, template=CHART_TEMPLATE)
     fig_pca.update_layout(height=500)
-    chart(fig_pca)
+    st.plotly_chart(fig_pca, use_container_width=True)
 
     st.markdown("<div class='sec-label'>3D RFM space</div>", unsafe_allow_html=True)
     fig_3d = px.scatter_3d(rfm, x='Recency', y='Frequency', z='Monetary',
                            color='Segment', color_discrete_map=SEG_COLORS,
                            title='Customers in RFM space', opacity=0.6)
     fig_3d.update_layout(height=550)
-    chart(fig_3d)
+    st.plotly_chart(fig_3d, use_container_width=True)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # SEGMENTS
 # ══════════════════════════════════════════════════════════════════════════════
 elif page == "🎯  Segments":
-    page_header(
-        "Segment Profiles",
-        "RFM radar charts, distribution & business recommendations",
-        "grad-orange"
-    )
+    st.markdown("# Segment Profiles")
+    st.markdown("---")
 
     summary = rfm.groupby('Segment').agg(
         Customers=('CustomerID','count'),
@@ -757,20 +657,27 @@ elif page == "🎯  Segments":
     fig_r.update_layout(
         polar=dict(radialaxis=dict(visible=True, range=[0,1])),
         title='RFM radar chart — normalized', height=420,
-        template=CHART_TEMPLATE
+        template=CHART_TEMPLATE,
+        legend=dict(
+            font=dict(size=13), bgcolor='rgba(255,255,255,0.9)',
+            bordercolor='#E0E7FF', borderwidth=1
+        )
     )
     with c1:
-        chart(fig_r)
+        st.plotly_chart(fig_r, use_container_width=True)
 
     # Pie
     seg_counts = rfm['Segment'].value_counts().reset_index()
     seg_counts.columns = ['Segment','Count']
     fig_pie = px.pie(seg_counts, names='Segment', values='Count',
                      color='Segment', color_discrete_map=SEG_COLORS,
-                     title='Customer distribution', template=CHART_TEMPLATE, hole=0.45)
-    fig_pie.update_layout(height=420)
+                     title='Customer distribution', template=CHART_TEMPLATE)
+    fig_pie.update_layout(height=420, legend=dict(
+        font=dict(size=13), bgcolor='rgba(255,255,255,0.9)',
+        bordercolor='#E0E7FF', borderwidth=1
+    ))
     with c2:
-        chart(fig_pie)
+        st.plotly_chart(fig_pie, use_container_width=True)
 
     # Recommendations
     st.markdown("<div class='sec-label'>Business recommendations</div>", unsafe_allow_html=True)
@@ -778,7 +685,7 @@ elif page == "🎯  Segments":
         'Champions':   ('#EFF6FF','#1D4ED8','🏆','Reward with loyalty perks, request reviews, offer early access to new products.'),
         'At-Risk':     ('#FEF2F2','#DC2626','⚠️','VIP treatment, exclusive discounts, personal outreach to re-engage high spenders.'),
         'Promising':   ('#F0FDF4','#16A34A','🌱','Onboarding campaigns, first purchase incentives, product recommendations.'),
-        'Hibernating': ('#F5F3FF','#7C3AED','😴','Aggressive re-engagement emails with big discounts or remove from active list.'),
+        'Hibernating': ('#F9FAFB','#4B5563','😴','Aggressive re-engagement emails with big discounts or remove from active list.'),
     }
     for seg, (bg, color, icon, action) in recs.items():
         count = len(rfm[rfm['Segment']==seg])
@@ -792,11 +699,9 @@ elif page == "🎯  Segments":
 # LIVE PREDICTOR
 # ══════════════════════════════════════════════════════════════════════════════
 elif page == "⚡  Live Predictor":
-    page_header(
-        "Live Customer Predictor",
-        "Enter a customer's RFM values — the trained model predicts their segment instantly.",
-        "grad-green"
-    )
+    st.markdown("# Live Customer Predictor")
+    st.markdown("<span style='color:#6B7280;font-size:14px;'>Enter a customer's RFM values — the trained model predicts their segment instantly.</span>", unsafe_allow_html=True)
+    st.markdown("---")
 
     c1,c2,c3 = st.columns(3)
     with c1:
@@ -813,22 +718,31 @@ elif page == "⚡  Live Predictor":
         cluster = km_model.predict(inp_scaled)[0]
 
         summary = rfm.groupby('Cluster')[['Recency','Frequency','Monetary']].mean()
-        sorted_r = summary['Recency'].sort_values()
-        sorted_f = summary['Frequency'].sort_values(ascending=False)
         label_map = {}
-        label_map[sorted_r.index[0]]  = 'Champions'
-        label_map[sorted_r.index[-1]] = 'Hibernating'
-        label_map[sorted_f.index[0]]  = 'At-Risk'
+
+        # Step 1: Hibernating = highest recency (longest inactive)
+        label_map[summary['Recency'].idxmax()] = 'Hibernating'
+
+        # Step 2: At-Risk = highest monetary among remaining (most valuable)
+        remaining = summary[~summary.index.isin(label_map.keys())]
+        label_map[remaining['Monetary'].idxmax()] = 'At-Risk'
+
+        # Step 3: Champions = lowest recency among remaining (most recent)
+        remaining = summary[~summary.index.isin(label_map.keys())]
+        label_map[remaining['Recency'].idxmin()] = 'Champions'
+
+        # Step 4: Promising = whatever is left
         for c in summary.index:
             if c not in label_map:
                 label_map[c] = 'Promising'
+
         seg = label_map[cluster]
 
         actions = {
             'Champions':   ('#EFF6FF','#1D4ED8','🏆','High-value active customer. Reward them with loyalty perks and exclusive early access. Prioritize keeping them engaged.'),
             'At-Risk':     ('#FEF2F2','#DC2626','⚠️','Very high-value customer showing risk signals. Send a personalized win-back offer immediately with a premium discount.'),
             'Promising':   ('#F0FDF4','#16A34A','🌱','Customer showing growth potential. Send onboarding offers and product recommendations to push toward higher engagement.'),
-            'Hibernating': ('#F5F3FF','#7C3AED','😴','Customer has gone quiet for a long time. Send aggressive re-engagement campaign with a big discount or remove from active list.'),
+            'Hibernating': ('#F9FAFB','#4B5563','😴','Customer has gone quiet for a long time. Send aggressive re-engagement campaign with a big discount or remove from active list.'),
         }
         bg, color, icon, advice = actions[seg]
 
@@ -840,14 +754,13 @@ elif page == "⚡  Live Predictor":
 
         st.markdown("<div class='sec-label'>Input summary</div>", unsafe_allow_html=True)
         ci1,ci2,ci3 = st.columns(3)
-        input_accents = ["accent-cyan", "accent-green", "accent-orange"]
-        for (container, label, val, unit), accent in zip([
+        for container, label, val, unit in [
             (ci1,'Recency',recency,'days'),
             (ci2,'Frequency',frequency,'orders'),
             (ci3,'Monetary',monetary,'£')
-        ], input_accents):
+        ]:
             with container:
-                st.markdown(f"""<div class='kpi-card {accent}'>
+                st.markdown(f"""<div class='kpi-card'>
                     <div class='kpi-label'>{label}</div>
                     <div class='kpi-value'>{val:,} <span style='font-size:14px;color:#9CA3AF;'>{unit}</span></div>
                 </div>""", unsafe_allow_html=True)
